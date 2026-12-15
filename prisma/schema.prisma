@@ -46,7 +46,7 @@ model RefreshToken {
   tokenHash String @unique
   ipAddress String?
   deviceName        String?
-  revokedAt        DateTime @default(now())
+  revokedAt        DateTime?
   expiresAt DateTime
   createdAt DateTime  @default(now())
 
