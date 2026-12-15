@@ -67,7 +67,7 @@ flowchart LR
 ```
 
 ### Secure Authentication
-Users register with email and password, then verify their account with a 6-digit OTP sent via email. Login issues short-lived access tokens and long-lived refresh tokens. Refresh tokens are hashed, rotated on each use, and can be revoked on logout. Password reset also uses OTP verification.
+Users register with email and password, then verify their account with a 6-digit OTP sent via email. Login sets short-lived access tokens and long-lived refresh tokens as `httpOnly` cookies. Refresh tokens are hashed, rotated on each use, and can be revoked on logout. Password reset also uses OTP verification.
 
 ```mermaid
 sequenceDiagram
@@ -161,8 +161,8 @@ To save a new link:
 
 ```bash
 curl -X POST http://localhost:5000/api/links \
-  -H "Authorization: Bearer <access_token>" \
   -H "Content-Type: application/json" \
+  --cookie "accessToken=<access_token>" \
   -d '{
     "url": "https://example.com/article?utm_source=twitter",
     "collectionId": "<optional-collection-id>"
