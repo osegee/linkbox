@@ -20,7 +20,7 @@ export const protect = async (
     next();
   } catch (error: any) {
     if (error.name === "TokenExpiredError") {
-      next(
+      return next(
         new AppError(
           401,
           "Your access token has expired, Please refresh your session",

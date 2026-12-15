@@ -155,7 +155,7 @@ export const resendVerification = async ({
 
   await prisma.$transaction(async (tx) => {
     await tx.oneTimeCode.deleteMany({
-      where: { userId: user.id, purpose: "VERIFY_EMAIL", usedAt: null },
+      where: { userId: user.id, purpose: "VERIFY_EMAIL", consumedAt: null },
     });
     await tx.oneTimeCode.create({
       data: {
