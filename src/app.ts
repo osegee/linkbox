@@ -4,6 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
+import { rateLimit } from "express-rate-limit";
 import errorHandler from "./middleware/errorHandler";
 import AppError from "./utils/appError";
 import authRoutes from "./routes/auth.routes";
@@ -17,15 +18,24 @@ const app: Application = express();
 app.use(cors({ credentials: true }));
 app.use(helmet());
 app.use(express.json());
+app.use(cookieParser());
 env.NODE_ENV === "development"
   ? app.use(morgan("dev"))
   : app.use(morgan("combined"));
+
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+});
+
+app.use(globalLimiter);
 
 app.get("/health", (req, res) => {
   res.json({ success: true, data: { status: "ok" } });
 });
 
-app.use(cookieParser())
 app.use("/api/auth", authRoutes);
 app.use("/api/collections", collectionRoutes);
 app.use("/api/tags", tagRoutes);

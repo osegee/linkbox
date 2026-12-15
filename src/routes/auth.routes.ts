@@ -18,31 +18,21 @@ import {
   resetPasswordSchema,
 } from "../schemas/auth.schema";
 import { validate } from "../middleware/validate";
+import {
+  loginLimiter,
+  registerLimiter,
+  forgotPasswordLimiter,
+  resendOtpLimiter,
+} from "../config/rateLimiter";
 
 const router = Router();
 
-router.post("/register", validate(signupSchema), registerController);
-router.post(
-  "/verify-email",
-  validate(verifyEmailSchema),
-  verifyEmailController,
-);
-router.post("/login", validate(loginSchema), loginController);
-router.post(
-  "/resend-otp",
-  validate(resendVerificationSchema),
-  resendOtpController,
-);
-router.post(
-  "/forgot-password",
-  validate(forgotPasswordSchema),
-  forgotPasswordController,
-);
-router.post(
-  "/reset-password",
-  validate(resetPasswordSchema),
-  resetPasswordController,
-);
+router.post("/register", registerLimiter, validate(signupSchema), registerController);
+router.post("/verify-email", validate(verifyEmailSchema), verifyEmailController);
+router.post("/login", loginLimiter, validate(loginSchema), loginController);
+router.post("/resend-otp", resendOtpLimiter, validate(resendVerificationSchema), resendOtpController);
+router.post("/forgot-password", forgotPasswordLimiter, validate(forgotPasswordSchema), forgotPasswordController);
+router.post("/reset-password", validate(resetPasswordSchema), resetPasswordController);
 router.post("/logout", logoutController);
 router.post("/refresh", refreshController);
 
