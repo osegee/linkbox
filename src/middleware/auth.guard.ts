@@ -8,13 +8,7 @@ export const protect = async (
   next: NextFunction,
 ): Promise<void> => {
   try {
-    const authHeader = req.headers.authorization;
-
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      throw new AppError(401, "Authentication required");
-    }
-
-    const token = authHeader.split(" ")[1];
+    const token = req.cookies?.accessToken
 
     if (!token) {
       throw new AppError(401, "Invalid authorization header");

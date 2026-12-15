@@ -3,6 +3,7 @@ import "./queues/link.queue";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import cookieParser from "cookie-parser";
 import errorHandler from "./middleware/errorHandler";
 import AppError from "./utils/appError";
 import authRoutes from "./routes/auth.routes";
@@ -24,6 +25,7 @@ app.get("/health", (req, res) => {
   res.json({ success: true, data: { status: "ok" } });
 });
 
+app.use(cookieParser())
 app.use("/api/auth", authRoutes);
 app.use("/api/collections", collectionRoutes);
 app.use("/api/tags", tagRoutes);
